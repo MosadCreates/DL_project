@@ -5,7 +5,7 @@ Mohamed opens (slides 2-3) and closes (limitations, take-aways). Slide speaker n
 
 The Author Contributions section of the paper (`paper/sections/contributions.tex`) is only true if each member really
 does the tasks below. The graders check it against the Git history, the peer evaluations and the Q&A.
-Claude Code was used as a tool for the code and the drafts (declared in the LLM-Use Statement), so the way to
+Claude Code was used as an assistant (declared in the LLM-Use Statement), so the way to
 own a part is to **read it, re-run it, change something real, commit it under your own name and be able to explain it**.
 
 ## Mohamed Mosad: topic, questions, framing (Introduction, Conclusion, Limitations; slides 2, 3, 10, 11)

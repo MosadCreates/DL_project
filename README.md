@@ -8,7 +8,7 @@ Status: experiments and analysis done; paper in progress. See `PLAN.md` for the 
 and current findings, and `proposal/proposal.tex` for the one-page proposal.
 
 ## Use of AI tools
-Claude Code (Anthropic) was used as a tool for coding, table generation and drafting help; see the LLM-Use Statement in the paper and `TEAM_PLAN.md` for what each author owns and verifies.
+Claude Code (Anthropic) assisted in this project; see the LLM-Use Statement in the paper. `TEAM_PLAN.md` says what each author owns and verifies.
 
 ## Setup
 Python 3.11. All commands below are run from the `code/` folder.
