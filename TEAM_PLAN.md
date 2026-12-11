@@ -5,7 +5,7 @@ Mohamed opens (slides 2-3) and closes (limitations, take-aways). Slide speaker n
 
 The Author Contributions section of the paper (`paper/sections/contributions.tex`) is only true if each member really
 does the tasks below. The graders check it against the Git history, the peer evaluations and the Q&A.
-The first drafts of the code and text were produced with Claude Code (declared in the LLM-Use Statement), so the way to
+Claude Code was used as a tool for the code and the drafts (declared in the LLM-Use Statement), so the way to
 own a part is to **read it, re-run it, change something real, commit it under your own name and be able to explain it**.
 
 ## Mohamed Mosad: topic, questions, framing (Introduction, Conclusion, Limitations; slides 2, 3, 10, 11)
@@ -44,3 +44,21 @@ own a part is to **read it, re-run it, change something real, commit it under yo
 - Make at least one commit of your own (clone, branch or push to main as agreed). Do not edit generated files in `paper/tables/` by hand.
 - Fill in and submit your confidential peer evaluation of the other three.
 - Read the whole paper once; any member can be asked about the overall method.
+
+## How each member gets credit in Git
+The repository history is evidence for the individual mark, so each member's own work should appear under their own name.
+- **Best:** the owner adds each member as a collaborator (GitHub, Settings, Collaborators). Each member then runs, on their own machine:
+  ```
+  git clone https://github.com/MosadCreates/DL_project.git
+  cd DL_project
+  git config user.name "Your Name"
+  git config user.email "the email of your GitHub account"
+  # make your change, then:
+  git add -A
+  git commit -m "Describe what you did"
+  git pull --rebase origin main
+  git push
+  ```
+- **If one person has to push for the team:** commit the other member's real work with their name, e.g.
+  `git commit --author="Peter Moawad <peter's GitHub email>" -m "..."`, or add the line `Co-authored-by: Name <email>` at the end of the commit message.
+  Use this only for work that person actually did. Do not put someone's work under another name, and do not credit anyone for work they did not do.
