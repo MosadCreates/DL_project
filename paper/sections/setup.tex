@@ -17,6 +17,6 @@
 
 \textbf{Protocol changes made along the way.} The protocol was not fully fixed in advance, and we disclose what changed. (i) After a one-seed pilot on Fashion-MNIST, we replaced the global random control by the layer-matched one, because the global mask collapsed to chance accuracy; we looked at pilot test accuracy to see this. (ii) SNIP, the gradual baseline and CIFAR-100 were added after the first full runs with the magnitude and random methods, to strengthen the baselines and to test more classes. (iii) The relative-drop analysis was added \emph{after} we saw that absolute drops showed no relation to difficulty on CIFAR-100; it is post-hoc, so we report both. No hyperparameter was tuned on test data in any of these steps.
 
-\textbf{Compute.} One laptop with an NVIDIA RTX 5060 Laptop GPU (8\,GB): a five-seed sweep takes about 10 minutes for Fashion-MNIST and CIFAR-10 and about 20 minutes for CIFAR-100, roughly 40 minutes (under one GPU-hour) for everything reported here.
+\textbf{Compute.} One laptop with an NVIDIA RTX 5060 Laptop GPU (8\,GB): a five-seed sweep takes about 7 minutes for Fashion-MNIST, 8 minutes for CIFAR-10 and 12 minutes for CIFAR-100, roughly 27 minutes (under one GPU-hour) for everything reported here.
 
 \textbf{Code.} \ifanonymous Code: anonymised link (see submission form).\else \url{https://github.com/MosadCreates/DL_project}\fi

@@ -28,9 +28,9 @@ Seeds (0-4), architecture, optimiser settings and the sparsity grid are fixed in
 
 | Output | Command | Time on our laptop GPU |
 |---|---|---|
-| Fashion-MNIST raw results `results/fmnist.json` | `python prune_classes.py --config configs/fmnist.json --out results/fmnist.json` | about 8 min |
-| CIFAR-10 raw results `results/cifar10.json` | `python prune_classes.py --config configs/cifar10.json --out results/cifar10.json` | about 9 min |
-| CIFAR-100 raw results `results/cifar100.json` | `python prune_classes.py --config configs/cifar100.json --out results/cifar100.json` | about 15 min |
+| Fashion-MNIST raw results `results/fmnist.json` | `python prune_classes.py --config configs/fmnist.json --out results/fmnist.json` | about 7 min |
+| CIFAR-10 raw results `results/cifar10.json` | `python prune_classes.py --config configs/cifar10.json --out results/cifar10.json` | about 8 min |
+| CIFAR-100 raw results `results/cifar100.json` | `python prune_classes.py --config configs/cifar100.json --out results/cifar100.json` | about 12 min |
 | Summary table `figures/summary.csv` and all figures `figures/*.png` | `python analyze.py results/fmnist.json results/cifar10.json results/cifar100.json --outdir figures` | seconds |
 | LaTeX tables of the paper `paper/tables/*.tex` | `python make_tables.py results/fmnist.json results/cifar10.json results/cifar100.json --outdir ../paper/tables` | seconds |
 | Paper figures `paper/figures/*.png` | copy from `code/figures/` (see Paper below) | seconds |
@@ -50,7 +50,7 @@ test set.
 Spearman correlation between dense class accuracy and drop (absolute, and a post-hoc relative version), figures.
 
 ## Compute used
-One laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 5060 Laptop GPU (8 GB). Total about 32 minutes for all reported runs.
+One laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 5060 Laptop GPU (8 GB). Total about 27 minutes for all reported runs.
 
 ## Layout
 ```
