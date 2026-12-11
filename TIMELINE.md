@@ -35,6 +35,12 @@ Day 1 = the day the guide was released. **Day 1 date: 11 Nov 2026 (assumed: the 
 - [ ] Every member submitted their peer evaluation
 - [ ] Every member has at least one commit under their own name (see `TEAM_PLAN.md`)
 
+## Answers from the professor (by message)
+- LaTeX layout: our own LaTeX in main.pdf's layout is OK.
+- LLM-Use Statement: naming the tool is enough (so the statement only names Claude Code).
+- Talk: he said to distribute the presentation among us as we see better (speaker order is in `TEAM_PLAN.md`).
+- Still unanswered, to confirm: the exact final-submission deadline, and our team's date/time slot in Week 14 (from 20 Dec 2026).
+
 ## Before a venue submission (only if you go for the bonus)
 Instructor approval; anonymous version (`\anonymoustrue`); anonymised code link; the venue's template, page limit and checklist;
 OpenReview profiles for every author (new profiles can take about two weeks); proof of submission to the TA.
