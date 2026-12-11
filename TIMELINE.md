@@ -25,7 +25,7 @@ Day 1 = the day the guide was released. **Day 1 date: 11 Nov 2026 (assumed: the 
 ## Before the final submission (checklist from the guide)
 - [ ] Paper compiles from the LaTeX source, no red TODO (the paper is TODO-free; keep the proposal's venue line checked)
 - [ ] Main text at most 8 pages (now: ends on page 7)
-- [ ] Official template: the professor's announcement attached only `main.pdf` (the compiled template), not the LaTeX source or `report_template.zip`. Ask him for the source; until then the paper copies main.pdf's layout (5.5 x 9 in text block, Times 10pt) and its section order
+- [x] Official template: the announcement attached only `main.pdf` (no LaTeX source). We asked the professor and he replied that our own LaTeX in main.pdf's layout is OK (5.5 x 9 in text block, Times 10pt, same section order).
 - [ ] Contributions listed at the end of the Introduction, each backed by a result (done)
 - [ ] Limitations, Author Contributions, LLM-Use Statement written (done); each member checks their own line is true
 - [ ] Every reference checked against its source (arXiv ones verified; Holm 1979, Welch 1947 and Krizhevsky 2009 checked against Crossref/JSTOR/publisher pages)
