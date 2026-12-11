@@ -1,0 +1,10 @@
+# Versions used for all reported results (Windows 11, Python 3.11.9).
+# torch/torchvision are the CUDA 12.8 builds needed for the RTX 5060 (Blackwell) GPU:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# On a CPU-only machine: pip install torch torchvision   (slower; numbers may differ slightly from ours)
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+matplotlib==3.11.2

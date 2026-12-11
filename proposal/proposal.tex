@@ -1,0 +1,56 @@
+% One-page proposal (plain LaTeX draft).
+% The course says to use report_template.zip from the course page: paste the text below into that template.
+% Items marked TODO must be filled in or confirmed by the team before you hand in.
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+{\large\bfseries Proposal: Which classes does pruning hurt? A seed-controlled test of class-wise damage in pruned CNNs}\\
+{\small Team: TODO names (3--4 members) \quad Course: Deep Learning}
+
+\textbf{Problem and why it matters.}
+Pruning removes weights to make networks small and fast, and papers usually report only the average accuracy.
+Hooker et al.\ \cite{hooker2019} claim that this average hides the damage: a few classes are hurt much more than the rest.
+If true, a pruned model that looks as good as the original can quietly fail on specific groups; if the effect is mostly noise or is removed by simple fine-tuning, practitioners can stop worrying about it.
+
+\textbf{Hypothesis.}
+(H1) At high sparsity, the per-class accuracy drop is larger than run-to-run seed noise for some classes.
+(H2) The damage depends on \emph{which} weights are removed: magnitude pruning and a random mask with the same layer-wise sparsity damage the classes differently.
+(H3) The classes that suffer are those the dense model already finds hardest, and fine-tuning after pruning removes most of the damage.
+
+\textbf{Closest work and how we differ.}
+Hooker et al.\ \cite{hooker2019} show non-uniform class damage on large models and define ``pruning identified exemplars''.
+Tran et al.\ \cite{tran2022} study disparate impact of pruning and propose a retraining fix; Paganini \cite{paganini2020} studies per-class and fairness effects of pruning; \emph{Undecayed Pruning} \cite{undecayed2022} analyses per-class recall shifts under pruning.
+We do not propose a new pruning method. Our difference is a \emph{careful test under controlled conditions}: (i) every claim is judged against seed-to-seed variation (5 seeds, Welch $t$-test with Holm correction per class), (ii) a layer-matched random-pruning control separates the effect of \emph{which} weights are removed from the effect of \emph{how many}, (iii) pruning with and without fine-tuning are compared, and (iv) we test whether the dense model's per-class difficulty predicts the damage.
+Our pilot shows that the per-class pattern without fine-tuning is highly seed-dependent, so a seed-aware analysis is needed.
+
+\textbf{Datasets, baselines, metrics.}
+Fashion-MNIST and CIFAR-10 (official test sets; last 5{,}000 training images as validation; no tuning on test).
+Model: a small 3-conv CNN. Methods: global unstructured magnitude pruning, the layer-matched random control, and the dense model, at 50/80/90/95\% sparsity, each with and without 5 epochs of fine-tuning with a fixed mask.
+Metrics: overall accuracy, per-class accuracy and drop versus the dense model of the same seed, expected calibration error, and the rank correlation between dense class accuracy and class drop.
+Planned additions if time allows: CIFAR-100 (more classes), a second pruning criterion, and a second architecture (e.g.\ a small ResNet).
+
+\textbf{Compute.}
+About 170 short runs per dataset are needed; a 5-seed sweep took about 5 minutes per dataset on one laptop GPU (RTX 5060, 8\,GB). No cloud compute is needed.
+
+\textbf{Target venue and fallback.}
+Target: TODO (a main-track venue whose deadline falls inside the course window; confirm in the call for papers).
+Fallback: TODO (a workshop on efficient or sparse neural networks at a top venue; confirm deadline, page limit and rules).
+We expect workshop level to be the realistic aim, since the contribution is a careful empirical study.
+
+\begin{thebibliography}{9}\small
+\bibitem{hooker2019} S.~Hooker, N.~Moorosi, G.~Clark, S.~Bengio, E.~Denton. What do compressed deep neural networks forget? arXiv:1911.05248, 2019. TODO verify authors and venue.
+\bibitem{tran2022} C.~Tran, F.~Fioretto, J.-E.~Kim, et al. Pruning has a disparate impact on model accuracy. arXiv:2205.13574, 2022. TODO verify authors and venue.
+\bibitem{paganini2020} M.~Paganini. Prune responsibly. arXiv:2009.09936, 2020. TODO verify.
+\bibitem{undecayed2022} Undecayed Pruning. arXiv:2206.02976, 2022. TODO add authors and verify.
+\end{thebibliography}
+
+\end{document}
