@@ -18,6 +18,7 @@
   "methods": [
     "magnitude",
     "snip",
+    "gradual",
     "random"
   ],
   "sparsities": [

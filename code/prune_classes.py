@@ -177,19 +177,32 @@ def main():
         train(model, d, cfg["epochs"], cfg["lr"], cfg["bs"], cfg["wd"], flip)
         dense_state = {k: v.clone() for k, v in model.state_dict().items()}
         r = evaluate(model, d["xte"], d["yte"], n_cls)
+        dense_acc = r["acc"]
         rows.append(dict(dataset=cfg["dataset"], seed=seed, method="dense", sparsity=0.0, finetune=False, **r))
         for method in cfg["methods"]:
             for s in cfg["sparsities"]:
                 for ft in cfg["finetune_options"]:
+                    if method == "gradual" and not ft:
+                        continue  # gradual pruning is defined together with its fine-tuning
                     model.load_state_dict(dense_state)
                     gen = torch.Generator().manual_seed(1000 + seed)
-                    masks = make_masks(model, s, method, gen, d)
-                    apply_masks(model, masks)
-                    if ft:
-                        train(model, d, cfg["ft_epochs"], cfg["ft_lr"], cfg["bs"], cfg["wd"], flip, masks)
+                    if method == "gradual":
+                        # strongest baseline: reach sparsity s in K steps (geometric density schedule), each step =
+                        # global magnitude prune + 1 epoch fine-tune. Same total fine-tuning budget (K epochs) as one-shot.
+                        K = cfg["ft_epochs"]
+                        for i in range(1, K + 1):
+                            s_i = 1 - (1 - s) ** (i / K)
+                            masks = make_masks(model, s_i, "magnitude", gen, d)
+                            apply_masks(model, masks)
+                            train(model, d, 1, cfg["ft_lr"], cfg["bs"], cfg["wd"], flip, masks)
+                    else:
+                        masks = make_masks(model, s, method, gen, d)
+                        apply_masks(model, masks)
+                        if ft:
+                            train(model, d, cfg["ft_epochs"], cfg["ft_lr"], cfg["bs"], cfg["wd"], flip, masks)
                     r = evaluate(model, d["xte"], d["yte"], n_cls)
                     rows.append(dict(dataset=cfg["dataset"], seed=seed, method=method, sparsity=s, finetune=ft, **r))
-        print(f"seed {seed} done  dense acc={rows[-len(cfg['methods']) * len(cfg['sparsities']) * len(cfg['finetune_options']) - 1]['acc']:.4f}  elapsed {time.time() - t0:.0f}s", flush=True)
+        print(f"seed {seed} done  dense acc={dense_acc:.4f}  elapsed {time.time() - t0:.0f}s", flush=True)
         with open(a.out, "w") as f:
             json.dump(dict(config=cfg, device=dev, rows=rows), f)
 

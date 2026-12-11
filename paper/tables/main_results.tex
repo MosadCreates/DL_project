@@ -1,0 +1,22 @@
+\begin{tabular}{llccc}
+\toprule
+Sparsity & Method & Fashion-MNIST & CIFAR-10 & CIFAR-100 \\
+\midrule
+0\% & Dense & 92.6$\pm$0.2 & 82.0$\pm$0.2 & 51.4$\pm$0.4 \\
+\midrule
+50\% & Magnitude (one-shot) & \textbf{92.5$\pm$0.2} & 81.8$\pm$0.1 & \textbf{50.9$\pm$0.3} \\
+ & Magnitude (gradual) & 92.4$\pm$0.2 & \textbf{81.9$\pm$0.3} & 50.8$\pm$0.4 \\
+ & SNIP & 92.5$\pm$0.1 & 81.7$\pm$0.2 & 50.2$\pm$0.2 \\
+ & Random (layer-matched) & 92.2$\pm$0.3 & 81.2$\pm$0.2 & 50.0$\pm$0.6 \\
+\midrule
+90\% & Magnitude (one-shot) & \textbf{92.2$\pm$0.2} & \textbf{80.8$\pm$0.1} & \textbf{47.8$\pm$0.6} \\
+ & Magnitude (gradual) & 92.0$\pm$0.2 & 80.3$\pm$0.2 & 46.0$\pm$0.6 \\
+ & SNIP & 91.9$\pm$0.3 & 79.7$\pm$0.5 & 46.1$\pm$0.4 \\
+ & Random (layer-matched) & 88.5$\pm$0.1 & 74.4$\pm$0.1 & 34.2$\pm$0.5 \\
+\midrule
+95\% & Magnitude (one-shot) & \textbf{91.7$\pm$0.2} & \textbf{78.9$\pm$0.5} & \textbf{43.2$\pm$0.9} \\
+ & Magnitude (gradual) & 91.5$\pm$0.1 & 78.1$\pm$0.5 & 41.0$\pm$0.7 \\
+ & SNIP & 90.9$\pm$0.1 & 76.8$\pm$0.2 & 39.1$\pm$0.4 \\
+ & Random (layer-matched) & 85.2$\pm$0.5 & 65.4$\pm$0.7 & 17.1$\pm$1.4 \\
+\bottomrule
+\end{tabular}

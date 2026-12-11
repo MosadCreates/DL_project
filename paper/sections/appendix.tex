@@ -1,0 +1,51 @@
+\section{Reproducibility Checklist}
+\begin{enumerate}[nosep]
+\item \textbf{Claims.} Do the claims in the abstract and introduction match the results and their scope? \textbf{Yes.} Justification: each contribution cites its section; the scope (small CNNs, three datasets) is stated in the abstract and Limitations.
+\item \textbf{Limitations.} Does the paper discuss its limitations? \textbf{Yes.} Justification: Limitations section.
+\item \textbf{Theory.} Not applicable: the paper has no theoretical results. Justification: it is an empirical study.
+\item \textbf{Experimental details.} Are data splits, hyperparameters, how they were chosen, and the optimizer reported? \textbf{Yes.} Justification: Section~4 and Appendix~B; hyperparameters were set once by hand and not tuned.
+\item \textbf{Statistical reporting.} Are error bars reported with the number of seeds and how they were computed? \textbf{Yes.} Justification: 5 seeds, sample standard deviation; Welch tests with Holm correction (Section~3.3).
+\item \textbf{Compute.} Are the hardware, the time per run and the total compute reported? \textbf{Yes.} Justification: Section~4, Compute.
+\item \textbf{Code and data.} Are code and data available, with instructions to reproduce every table and figure? \textbf{Yes.} Justification: the repository README gives one command per table and figure; the datasets download automatically.
+\item \textbf{Licences.} Are existing datasets, models and code credited, with their licences respected? \textbf{Yes.} Justification: Fashion-MNIST (MIT licence) and CIFAR are cited; we use PyTorch and torchvision.
+\item \textbf{Broader impact.} Are possible negative societal impacts discussed? \textbf{Yes.} Justification: pruned models can be worse for some classes while looking fine on average; this matters if classes correspond to people, which we do not study (Limitations).
+\item \textbf{LLM use.} Is any use of LLMs declared in the LLM-Use Statement? \textbf{Yes.}
+\end{enumerate}
+
+\section{Hyperparameters}
+\begin{table}[h]
+\centering\small
+\caption{Hyperparameters, identical for every pruning method (none was tuned or searched; the values were fixed once by hand).}
+\label{tab:hparams}
+\begin{tabular}{lccc}
+\toprule
+ & Fashion-MNIST & CIFAR-10 & CIFAR-100 \\
+\midrule
+Optimizer & \multicolumn{3}{c}{SGD, Nesterov momentum 0.9} \\
+Peak learning rate (one-cycle) & \multicolumn{3}{c}{0.05 (dense), 0.01 (fine-tuning)} \\
+Weight decay & \multicolumn{3}{c}{$5\times10^{-4}$} \\
+Batch size & \multicolumn{3}{c}{128} \\
+Epochs (dense / fine-tuning) & 15 / 5 & 15 / 5 & 20 / 5 \\
+Gradual pruning steps $K$ & 5 & 5 & 5 \\
+Conv channels / hidden units & \multicolumn{3}{c}{32, 64, 128 / 256} \\
+Prunable weights & 389{,}920 & 619{,}872 & 642{,}912 \\
+SNIP batch & \multicolumn{3}{c}{1000 training images} \\
+Sparsities & \multicolumn{3}{c}{50, 80, 90, 95\%} \\
+Seeds & \multicolumn{3}{c}{0, 1, 2, 3, 4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional results}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fmnist_per_class_drop.png}
+\caption{Fashion-MNIST: per-class accuracy drop of one-shot magnitude pruning per sparsity, without (left) and with (right) fine-tuning; mean and standard deviation over 5 seeds.}
+\label{fig:fmnist-drop}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fmnist_difficulty_vs_drop.png}
+\caption{Fashion-MNIST: dense per-class accuracy against per-class drop at 95\% sparsity for each method.}
+\label{fig:fmnist-diff}
+\end{figure}

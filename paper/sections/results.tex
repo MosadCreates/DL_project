@@ -1,0 +1,57 @@
+\section{Results and Analysis}
+\label{sec:results}
+\subsection{Overall accuracy and the baselines (RQ2)}
+\label{sec:main}
+Table~\ref{tab:main} gives the test accuracy after pruning and fine-tuning. At 50\% sparsity every method is within about 1 point of the dense model on all datasets. At 95\% sparsity one-shot magnitude pruning loses 0.9 (Fashion-MNIST), 3.1 (CIFAR-10) and 8.2 (CIFAR-100) points. SNIP is slightly worse (90.9\%, 76.8\%, 39.1\%). The gradual schedule, which we expected to be the strongest baseline, is not better than one-shot pruning with the same fine-tuning budget: it is at best tied at 50\% sparsity, and up to 2.2 points worse at 95\% on CIFAR-100. We did not tune either schedule, so this shows that gradual pruning gives no advantage with our untuned recipe (one epoch per step, restarted learning-rate cycle), not that it cannot. The layer-matched random control is much worse than magnitude pruning at the same layer-wise sparsity (85.2\%, 65.4\% and 17.1\% at 95\%), so \emph{which} weights are kept matters, not only how many.
+
+\begin{table}[t]
+\centering\small
+\input{tables/main_results}
+\caption{Test accuracy (\%) after pruning and fine-tuning, mean $\pm$ std over 5 seeds; best pruned method per column and sparsity in bold. The gradual method includes its own fine-tuning (5 steps of one epoch); all methods use the same fine-tuning budget.}
+\label{tab:main}
+\end{table}
+
+\subsection{Fine-tuning ablation}
+\label{sec:finetune}
+Table~\ref{tab:ablation} removes fine-tuning. At 90\% and 95\% sparsity the networks without fine-tuning collapse: one-shot magnitude pruning reaches 67.4\%, 56.8\% and 10.1\% at 95\%, SNIP reaches 27.0\%, 24.1\% and 2.4\%, and the random control is at chance. Fine-tuning for only five epochs recovers most of the accuracy (91.7\%, 78.9\%, 43.2\% for magnitude). The seed variance without fine-tuning is large (for example $\pm5.7$ points for Fashion-MNIST at 95\%), which matters for the class-level analysis below.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/ablation_finetune}
+\caption{Ablation of fine-tuning (FT): test accuracy (\%), mean $\pm$ std over 5 seeds.}
+\label{tab:ablation}
+\end{table}
+
+\subsection{Class-level damage (RQ1 and RQ3)}
+\label{sec:classes}
+\textbf{Without fine-tuning, the per-class picture is collapse plus noise.} Figure~\ref{fig:perclass} (left) shows large per-class drops at 95\% sparsity with huge error bars across seeds. On Fashion-MNIST one-shot magnitude pruning at 95\% loses 57.4 points on ``Sneaker'' on average, yet only 1 of 10 classes is significantly hurt, because which classes collapse varies between seeds. On CIFAR-100 the models fall to 10.1\% accuracy and most classes drop. These numbers describe a broken network and not subtle class bias.
+
+\textbf{With fine-tuning, damage is small but not uniform.} At 50\% sparsity no class is significantly hurt for any method on any dataset, so the fine-tuning itself does not damage classes. At 95\% sparsity one-shot magnitude pruning significantly hurts 2 of 10 (Fashion-MNIST), 6 of 10 (CIFAR-10) and 15 of 100 (CIFAR-100) classes (Table~\ref{tab:class}); the worst class loses 3.1 points (Shirt), 6.7 points (bird) and 19.4 points (CIFAR-100 class 39), against median losses of 0.6, 2.8 and 8.0 points. The damage is therefore uneven, but it is small compared with the damage when fine-tuning is omitted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/cifar10_per_class_drop.png}
+\caption{CIFAR-10: per-class accuracy drop of one-shot magnitude pruning at four sparsities, without (left) and with (right) fine-tuning; mean and standard deviation over 5 seeds. Without fine-tuning the drops are large and the error bars as large as the effect.}
+\label{fig:perclass}
+\end{figure}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/class_damage}
+\caption{Class-level damage at 95\% sparsity after fine-tuning. Hurt classes: significantly worse than dense (Welch test, Holm correction, $\alpha=0.05$). Drops are in accuracy points. $\rho$: Spearman correlation between the dense model's class accuracy and the absolute or relative drop of the class, with the $p$-value in parentheses (uncorrected over rows).}
+\label{tab:class}
+\end{table}
+
+\textbf{Which classes suffer: it depends on the metric.} We correlate the dense model's accuracy on a class (its difficulty) with the drop of that class. In relative terms, the fraction of a class's accuracy that is lost, hard classes suffer more for one-shot magnitude pruning on all three datasets ($\rho_{\rm rel}=-0.71$, $-0.85$, $-0.68$), for SNIP ($-0.54$ with $p=0.11$, $-0.92$, $-0.58$), for the gradual method ($-0.33$ with $p=0.35$, $-0.87$, $-0.68$) and for the random control (Table~\ref{tab:class}); only the Fashion-MNIST correlations of SNIP and gradual pruning are not significant. In absolute terms the relation weakens as the number of classes grows: $\rho_{\rm abs}=-0.79$ on CIFAR-10 but only $-0.27$ on CIFAR-100 for one-shot magnitude pruning and about zero for SNIP ($+0.06$). Figure~\ref{fig:difficulty} shows why: on CIFAR-100 the absolute drop is roughly flat across difficulty, while the relative drop falls steeply with dense accuracy, because easy classes have more accuracy to lose. Even the random control has $\rho_{\rm abs}=+0.31$ there but $\rho_{\rm rel}=-0.61$. The relative analysis was added after we saw the absolute result and is therefore post-hoc, but it is consistent across methods and datasets. We report both so the reader can judge.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/cifar100_difficulty_vs_drop.png}
+\caption{CIFAR-100, 95\% sparsity, with fine-tuning: dense per-class accuracy against the per-class absolute drop (left) and relative drop (right); each point is one class, mean over 5 seeds. The absolute drop is roughly flat for the pruned methods; the relative drop falls with dense accuracy.}
+\label{fig:difficulty}
+\end{figure}
+
+\textbf{Does damage depend on the weights removed (RQ2)?} Yes. The layer-matched random control significantly hurts 10/10, 10/10 and 98/100 classes with worst-class drops of 19.3, 25.2 and 61.8 points, against 2/10, 6/10 and 15/100 and 3.1, 6.7 and 19.4 points for magnitude pruning at the same layer-wise sparsity.
+
+\subsection{Calibration}
+The dense models are over-confident on the harder datasets (ECE 3.0\%, 8.6\% and 25.8\%). After pruning at 95\% sparsity with fine-tuning, one-shot magnitude pruning has lower ECE (1.6\%, 2.8\%, 4.9\%), while without fine-tuning ECE rises (21.1\%, 10.9\%, 35.7\%). We have no dense model that is fine-tuned for the same extra epochs, so we cannot attribute the improvement to pruning rather than to the extra training; we report it as an observation only.

@@ -1,0 +1,55 @@
+% Paper draft. Written with standard LaTeX that mirrors the course template's section order.
+% To use the official template: copy the files in sections/ into it (they only use basic commands), and keep
+% the \anonymoustrue / \anonymousfalse switch below (false = named course version).
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,enumitem,xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\newif\ifanonymous
+\anonymousfalse   % \anonymoustrue for a venue submission
+
+\title{Does Pruning Hurt Some Classes More? A Seed-Controlled Study\\of Class-Wise Damage in Pruned CNNs}
+\author{%
+\ifanonymous Anonymous authors\else
+First Student \quad Second Student \quad Third Student \quad Fourth Student\\
+Professor Name\\
+Department of TODO, TODO University\fi}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/conclusion}
+
+\section*{Limitations}
+\input{sections/limitations}
+
+\ifanonymous\else
+\section*{Author Contributions}
+\input{sections/contributions}
+\section*{Acknowledgements}
+Experiments ran on a personal laptop; no external compute or funding to acknowledge.
+\fi
+
+\section*{LLM-Use Statement}
+\input{sections/llm}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+\end{document}

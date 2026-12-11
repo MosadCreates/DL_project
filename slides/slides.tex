@@ -1,0 +1,140 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs,graphicx}
+\graphicspath{{../paper/figures/}}
+\newcommand{\spk}[1]{\hfill{\scriptsize\color{gray}Speaker: #1}}
+
+\title{Does Pruning Hurt Some Classes More?}
+\subtitle{A seed-controlled study of class-wise damage in pruned CNNs}
+\author{First Student \and Second Student \and Third Student \and Fourth Student}
+\date{}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Why this question?}\spk{Member 1}
+\begin{itemize}
+\item Pruning removes weights to make networks small and fast.
+\item Papers report \textbf{one number}: average test accuracy.
+\item Earlier work (Hooker et al., 2019): the average can hide harm to a few classes.
+\item Matters when classes are people, products, diagnoses.
+\end{itemize}
+\vspace{4pt}
+\textbf{Our question:} on small CNNs, is class-level damage real, i.e.\ bigger than the randomness of training, and which classes suffer?
+\end{frame}
+
+\begin{frame}{Research questions}\spk{Member 1}
+\begin{description}
+\item[RQ1] Does pruning change per-class accuracy by more than seed noise? Does fine-tuning remove it?
+\item[RQ2] Does it depend on \emph{which} weights are removed?
+\item[RQ3] Which classes are hurt: do hard classes suffer more?
+\end{description}
+\vspace{6pt}
+Not a new pruning method: a careful test of a published claim under controlled conditions.
+\end{frame}
+
+\begin{frame}{Setup}\spk{Member 2}
+\begin{itemize}
+\item \textbf{Data:} Fashion-MNIST, CIFAR-10, CIFAR-100 (10 to 100 classes)
+\item \textbf{Model:} small 3-conv CNN (0.4M to 0.6M weights), runs on a laptop GPU
+\item \textbf{Pruning} (global, unstructured; 50/80/90/95\% sparsity):
+ \begin{itemize}
+ \item magnitude one-shot, magnitude \emph{gradual} (strongest baseline), SNIP
+ \item \alert{layer-matched random} control: same weights per layer, random positions
+ \end{itemize}
+\item With and without 5 epochs of fine-tuning
+\item \textbf{5 seeds}, nothing tuned on test, one fixed recipe for all methods
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How we judge ``a class is hurt''}\spk{Member 2}
+\begin{itemize}
+\item Drop = dense per-class accuracy $-$ pruned per-class accuracy (same seed)
+\item Hurt = positive mean drop \textbf{and} significant (Welch test, Holm correction over classes)
+\item Difficulty = dense model's accuracy on the class; Spearman $\rho$ with
+ \begin{itemize}
+ \item the \textbf{absolute} drop
+ \item the \textbf{relative} drop (share of the class's own accuracy lost): post-hoc, reported honestly
+ \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Overall accuracy at 95\% sparsity (with fine-tuning)}\spk{Member 3}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & Fashion-MNIST & CIFAR-10 & CIFAR-100\\
+\midrule
+Dense & 92.6 & 82.0 & 51.4\\
+Magnitude (one-shot) & \textbf{91.7} & \textbf{78.9} & \textbf{43.2}\\
+Magnitude (gradual) & 91.5 & 78.1 & 41.0\\
+SNIP & 90.9 & 76.8 & 39.1\\
+Random (layer-matched) & 85.2 & 65.4 & 17.1\\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{itemize}\small
+\item Average loss is small; gradual does \alert{not} beat one-shot at equal fine-tuning budget (untuned).
+\item Which weights are kept matters: random control loses 6.5 to 26.1 more points.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Without fine-tuning: collapse and noise}\spk{Member 3}
+\centering
+\includegraphics[width=0.92\linewidth]{cifar10_per_class_drop.png}
+\begin{itemize}\small
+\item 95\% sparsity, no fine-tuning: 67.4 / 56.8 / 10.1\% accuracy (magnitude).
+\item Fashion-MNIST loses 57 points on ``Sneaker'', yet only 1 of 10 classes is significant: error bars across seeds are as large as the effect.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{With fine-tuning: small but uneven (95\% sparsity)}\spk{Member 4}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & Fashion-MNIST & CIFAR-10 & CIFAR-100\\
+\midrule
+Classes significantly hurt & 2/10 & 6/10 & 15/100\\
+Worst-class drop (points) & 3.1 & 6.7 & 19.4\\
+Median drop (points) & 0.6 & 2.8 & 8.0\\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{itemize}
+\item At 50\% sparsity \textbf{no} class is hurt for any method: fine-tuning itself is not the cause.
+\item The layer-matched random control hurts 10/10, 10/10 and 98/100 classes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Which classes suffer? It depends on the metric}\spk{Member 4}
+\centering
+\includegraphics[width=0.9\linewidth]{cifar100_difficulty_vs_drop.png}
+\begin{itemize}\small
+\item Relative drop vs.\ difficulty ($\rho$): $-0.71$, $-0.85$, $-0.68$. Hard classes lose a larger share.
+\item Absolute drop: $-0.79$ on CIFAR-10 but only $-0.27$ on CIFAR-100: easy classes have more to lose.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations}\spk{Member 1}
+\begin{itemize}
+\item One small CNN family, three small datasets: a controlled test, not a refutation of large-scale results.
+\item No hyperparameter tuning; one fine-tuning budget; 5 seeds (low power for small effects).
+\item Protocol evolved (random control, SNIP, gradual, CIFAR-100, relative metric): disclosed in the paper.
+\item No dense+fine-tune control; fairness-relevant groups not studied.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Take-aways}\spk{All}
+\begin{enumerate}
+\item Without fine-tuning, high-sparsity ``class damage'' is mostly collapse and seed noise.
+\item With fine-tuning, damage is small on average but uneven; hard classes lose a larger share.
+\item The conclusion depends on absolute vs.\ relative drop: report both, with seed-aware tests.
+\item Code, configs, raw results: github.com/MosadCreates/DL\_project
+\end{enumerate}
+\end{frame}
+\end{document}

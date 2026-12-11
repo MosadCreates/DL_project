@@ -9,3 +9,13 @@ code/results/smoke.json
 code/results/*.log
 __pycache__/
 *.pyc
+
+# LaTeX build files
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+*.toc
+*.nav
+*.snm

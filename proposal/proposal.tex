@@ -28,7 +28,7 @@ If true, a pruned model that looks as good as the original can quietly fail on s
 
 \textbf{Closest work and how we differ.}
 Hooker et al.\ \cite{hooker2019} show non-uniform class damage on large models and define ``pruning identified exemplars''.
-Tran et al.\ \cite{tran2022} study disparate impact of pruning and propose a retraining fix; Paganini \cite{paganini2020} studies per-class and fairness effects of pruning; \emph{Undecayed Pruning} \cite{undecayed2022} analyses per-class recall shifts under pruning.
+Tran et al.\ \cite{tran2022} study disparate impact of pruning and propose a retraining fix; Paganini \cite{paganini2020} studies per-class and fairness effects of pruning; Good et al.\ \cite{undecayed2022} analyse per-class recall shifts under pruning.
 We do not propose a new pruning method. Our difference is a \emph{careful test under controlled conditions}: (i) every claim is judged against seed-to-seed variation (5 seeds, Welch $t$-test with Holm correction per class), (ii) a layer-matched random-pruning control separates the effect of \emph{which} weights are removed from the effect of \emph{how many}, (iii) pruning with and without fine-tuning are compared, and (iv) we test whether the dense model's per-class difficulty predicts the damage.
 Our pilot shows that the per-class pattern without fine-tuning is highly seed-dependent, so a seed-aware analysis is needed.
 
@@ -47,10 +47,10 @@ Fallback: TODO (a workshop on efficient or sparse neural networks at a top venue
 We expect workshop level to be the realistic aim, since the contribution is a careful empirical study.
 
 \begin{thebibliography}{9}\small
-\bibitem{hooker2019} S.~Hooker, N.~Moorosi, G.~Clark, S.~Bengio, E.~Denton. What do compressed deep neural networks forget? arXiv:1911.05248, 2019. TODO verify authors and venue.
-\bibitem{tran2022} C.~Tran, F.~Fioretto, J.-E.~Kim, et al. Pruning has a disparate impact on model accuracy. arXiv:2205.13574, 2022. TODO verify authors and venue.
-\bibitem{paganini2020} M.~Paganini. Prune responsibly. arXiv:2009.09936, 2020. TODO verify.
-\bibitem{undecayed2022} Undecayed Pruning. arXiv:2206.02976, 2022. TODO add authors and verify.
+\bibitem{hooker2019} S.~Hooker, A.~Courville, G.~Clark, Y.~Dauphin, A.~Frome. What do compressed deep neural networks forget? arXiv:1911.05248, 2019.
+\bibitem{tran2022} C.~Tran, F.~Fioretto, J.-E.~Kim, R.~Naidu. Pruning has a disparate impact on model accuracy. arXiv:2205.13574, 2022.
+\bibitem{paganini2020} M.~Paganini. Prune responsibly. arXiv:2009.09936, 2020.
+\bibitem{undecayed2022} A.~Good et al. Recall distortion in neural network pruning and the undecayed pruning algorithm. arXiv:2206.02976, 2022.
 \end{thebibliography}
 
 \end{document}

@@ -34,6 +34,11 @@ seed-noise baseline, so we only call a class "hurt" when the drop exceeds run-to
 Tiny: 5 seeds x 2 datasets x (1 dense + 2 methods x 4 sparsities x 2 fine-tune options) is about 170 short runs.
 Expected about 1-2 hours on the RTX 5060, a few hours on CPU alone.
 
+> UPDATE: the findings below are from earlier runs (without the gradual baseline) and are kept as a log.
+> The final numbers are those in paper/ (generated from code/results/*.json by code/make_tables.py).
+> Final protocol: methods = magnitude one-shot, magnitude gradual, SNIP, layer-matched random; datasets = Fashion-MNIST,
+> CIFAR-10, CIFAR-100; 5 seeds. The paper and slides are written; open items are in the README / final message.
+
 ## Status
 - [x] Literature search (references still need verification against arXiv pages)
 - [x] Code: code/prune_classes.py (experiments), code/analyze.py (tables, figures)

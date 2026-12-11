@@ -71,15 +71,18 @@ def main():
                                 ece_mean=sel.ece.mean(), spearman_difficulty_vs_drop=r, spearman_p=rp,
                                 spearman_rel=rr, spearman_rel_p=rrp))
         # figure 2 (any number of classes): does dense per-class difficulty predict the drop? (RQ3)
-        methods_here = [m for m in ("magnitude", "snip", "random") if m in set(df.method)]
-        fig, ax = plt.subplots(1, 2, figsize=(10, 3.6), sharey=False)
-        for k, ft in enumerate([False, True]):
-            for m in methods_here:
-                drop, _ = per_class_table(df, m, 0.95, ft)
-                ax[k].scatter(dense_pc.mean(0) * 100, drop.mean(0) * 100, s=12, alpha=.7, label=m)
+        # after fine-tuning, 95% sparsity; left = absolute drop, right = relative drop (drop / dense accuracy)
+        methods_here = [m for m in ("magnitude", "gradual", "snip", "random") if m in set(df.method)]
+        fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
+        for m in methods_here:
+            drop, _ = per_class_table(df, m, 0.95, True)
+            x = dense_pc.mean(0) * 100
+            ax[0].scatter(x, drop.mean(0) * 100, s=12, alpha=.7, label=m)
+            ax[1].scatter(x, drop.mean(0) / np.maximum(dense_pc.mean(0), 1e-9) * 100, s=12, alpha=.7, label=m)
+        for k, t in enumerate(["absolute drop (points)", "relative drop (% of the class's dense accuracy)"]):
             ax[k].axhline(0, color="k", lw=.5)
-            ax[k].set_xlabel("dense per-class accuracy (%)"); ax[k].set_title(f"{ds}, 95% sparsity, {'with' if ft else 'without'} fine-tuning")
-        ax[0].set_ylabel("per-class accuracy drop (points)"); ax[1].legend()
+            ax[k].set_xlabel("dense per-class accuracy (%)"); ax[k].set_ylabel(t)
+        ax[0].set_title(f"{ds}, 95% sparsity, with fine-tuning"); ax[1].legend(fontsize=8)
         plt.tight_layout(); plt.savefig(f"{a.outdir}/{ds}_difficulty_vs_drop.png", dpi=150); plt.close()
         if n != 10:
             continue

@@ -1,0 +1,17 @@
+\section{Introduction}
+Pruning removes weights from a trained network to make it smaller and faster, and results are almost always summarised by one number, the test accuracy. Whether that average hides uneven damage is a practical question: a pruned model that matches the original on average could still fail on particular classes, which matters when classes stand for people, products or diagnoses.
+
+\citet{hooker2019} reported exactly this on large models: compression preserved top-line accuracy but harmed a small set of classes and examples disproportionately, and later work connected the effect to fairness \citep{hooker2020,tran2022,paganini2020,good2022}. These studies show that class-wise damage \emph{can} occur. What they do not settle for everyday small models is how large the effect is compared with the randomness of training, whether it survives the fine-tuning that practitioners use after pruning, whether it depends on the pruning method, and which classes are affected. The answers depend on the metric as well: an absolute accuracy drop cannot exceed a class's own accuracy, so easy classes have more to lose.
+
+We study this with a small, fully controlled protocol. Each configuration is run with five seeds; a class counts as hurt only if its accuracy loss is significant against the seed-to-seed variation (Welch test, Holm correction); and we compare four pruning methods, including a layer-matched random-pruning control that separates \emph{which} weights are removed from \emph{how many}, with and without fine-tuning, on three datasets with 10 to 100 classes.
+
+Our main findings are that (i) without fine-tuning, high-sparsity networks collapse and the per-class picture is dominated by collapse and seed noise; (ii) with fine-tuning the average loss is small (0.9 to 8.2 points at 95\% sparsity) but not uniform across classes; (iii) the classes that lose most are those that were hardest, in relative terms; and (iv) conclusions about ``which classes suffer'' flip with the choice of absolute versus relative drop.
+
+\noindent Our contributions are:
+\begin{itemize}
+\item A seed-controlled protocol for class-level pruning damage with a layer-matched random control, four pruning methods and three datasets (Sections~\ref{sec:method} and \ref{sec:setup}).
+\item Evidence that, without fine-tuning, per-class damage at high sparsity is dominated by network collapse and seed variance: for example, Fashion-MNIST at 95\% sparsity loses 57 points on one class but only 1 of 10 classes is individually significant (Section~\ref{sec:finetune}).
+\item Evidence that, after fine-tuning, damage is small but non-uniform (2/10, 6/10 and 15/100 classes significantly hurt at 95\% sparsity) and concentrated on hard classes in relative terms ($\rho_{\rm rel}=-0.71$, $-0.85$, $-0.68$), while the absolute drop is nearly unrelated to difficulty with 100 classes ($\rho=-0.27$), so the metric choice matters (Section~\ref{sec:classes}).
+\item Evidence that which weights are kept matters (layer-matched random pruning loses a further 6.5 to 26.1 points) and that, in our setting, gradual magnitude pruning with the same fine-tuning budget does not beat one-shot pruning (Section~\ref{sec:main}).
+\item Open code, configurations, raw results and scripts that regenerate every table and figure.
+\end{itemize}

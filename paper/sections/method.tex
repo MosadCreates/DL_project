@@ -1,0 +1,33 @@
+\section{Method}
+\label{sec:method}
+We study how pruning changes the accuracy of each class. This section defines the pruning methods and the class-level measures precisely; Algorithm~\ref{alg:pipeline} summarises the full protocol.
+
+\subsection{Problem formulation}
+Let $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$ with $y_i\in\{1,\dots,C\}$ and let $f_\theta$ be a convolutional network whose prunable parameters are the conv and linear weight tensors $W=\{W_\ell\}_{\ell=1}^{L}$ (biases are never pruned). A pruning mask $m=\{m_\ell\}$ with $m_\ell\in\{0,1\}^{|W_\ell|}$ defines the pruned network with weights $m\odot W$ and sparsity $s = 1-\sum_\ell\|m_\ell\|_0 \big/ \sum_\ell |W_\ell|$. For a seed $k$ we train a dense network $\theta^{(k)}_{\rm dense}$ by minimising the cross-entropy $\mathcal{L}(\theta)=\mathbb{E}_{(x,y)\in\mathcal{D}_{\rm train}}\,\ell(f_\theta(x),y)$ with weight decay. The accuracy of class $c$ is $a_c(\theta)=\Pr_{(x,y)\in\mathcal{D}_{\rm test}}[\arg\max f_\theta(x)=c\mid y=c]$.
+
+\subsection{Pruning methods}
+All methods use a \emph{global} threshold over all prunable weights, so layers are pruned unevenly. Given scores $\sigma_j\ge0$ for every weight $j$, the mask keeps the weights above the $s$-quantile $\tau_s$ of the scores: $m_j=\mathbb{1}[\sigma_j>\tau_s]$.
+\begin{itemize}
+\item \textbf{Magnitude (one-shot):} $\sigma_j=|w_j|$, applied once to the trained dense network.
+\item \textbf{SNIP:} $\sigma_j=\big|w_j\,\partial\mathcal{L}_{B_0}/\partial w_j\big|$ on a fixed batch $B_0$ of 1000 training images \citep{lee2019}.
+\item \textbf{Magnitude (gradual):} the strongest baseline. We reach sparsity $s$ in $K$ steps with density $1-s_i=(1-s)^{i/K}$; step $i$ prunes by magnitude to $s_i$ and fine-tunes for one epoch, so the total fine-tuning budget ($K$ epochs) equals that of one-shot pruning with fine-tuning.
+\item \textbf{Random (layer-matched), a control:} in every layer it keeps exactly the number of weights $n_\ell=\|m^{\rm mag}_\ell\|_0$ that magnitude pruning keeps, but at uniformly random positions. It therefore has the same layer-wise sparsity as magnitude pruning; only \emph{which} weights are kept differs. A global random mask is not a useful control: it removes most of the small layers and collapses the network.
+\end{itemize}
+\textbf{Fine-tuning} (optional for one-shot methods) continues training for $E_{\rm ft}$ epochs with the mask fixed: after every optimiser step the weights are reset to $m\odot W$.
+
+\begin{algorithm}[t]
+\caption{Protocol for one dataset (repeated for seeds $k=1,\dots,5$)}\label{alg:pipeline}
+\begin{algorithmic}[1]
+\Require train/validation/test splits, sparsities $\mathcal{S}$, methods $\mathcal{M}$, fine-tuning epochs $E_{\rm ft}$
+\State Train dense network $\theta^{(k)}_{\rm dense}$; keep the epoch with best validation accuracy
+\State Record test accuracy $a_c(\theta^{(k)}_{\rm dense})$ for every class $c$, and the overall accuracy and ECE
+\For{$s\in\mathcal{S}$, method $\in\mathcal{M}$, $\text{ft}\in\{\text{off},\text{on}\}$}
+  \State Start from $\theta^{(k)}_{\rm dense}$; build the mask for the method at sparsity $s$ (or the $K$-step schedule for gradual)
+  \If{ft} fine-tune $E_{\rm ft}$ epochs with the mask fixed; keep the best validation epoch \EndIf
+  \State Record test accuracy per class, overall accuracy and ECE
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Measuring class-level damage}
+For seed $k$ the per-class \emph{drop} is $\Delta^{(k)}_c=a_c(\theta^{(k)}_{\rm dense})-a_c(\theta^{(k)}_{\rm pruned})$, computed against the dense model of the same seed, and $\bar\Delta_c$ is its mean over seeds. Seed noise is the central issue: a class is called \emph{hurt} only if its mean drop is positive and a two-sided Welch $t$-test \citep{welch1947} between its five dense and five pruned accuracies is significant at $0.05$ after Holm correction over the $C$ classes \citep{holm1979}. To ask which classes suffer we use the dense model's mean accuracy $\bar a_c$ as a measure of class difficulty and compute Spearman's $\rho$ between $\bar a_c$ and (i) the absolute drop $\bar\Delta_c$ and (ii) the \emph{relative} drop $\bar\Delta_c/\bar a_c$, the fraction of the class's own accuracy that is lost. The relative version is needed because an absolute drop cannot exceed $\bar a_c$: easy classes simply have more accuracy to lose. We also report the expected calibration error with 15 equal-width confidence bins \citep{guo2017}.

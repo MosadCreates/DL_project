@@ -1,0 +1,22 @@
+\section{Experimental Setup}
+\label{sec:setup}
+\textbf{Research questions.} Our experiments answer:\\
+\textbf{RQ1} Does pruning change per-class accuracy by more than seed-to-seed noise, and does fine-tuning remove the effect?\\
+\textbf{RQ2} Does the damage depend on \emph{which} weights are removed (magnitude, gradual magnitude and SNIP against the layer-matched random control)?\\
+\textbf{RQ3} Which classes are hurt: does the dense model's per-class difficulty predict the damage, in absolute and in relative terms, and does this hold with 100 classes?
+
+\textbf{Datasets.} Fashion-MNIST \citep{xiao2017} (60k training and 10k test images, 10 classes, MIT licence), CIFAR-10 and CIFAR-100 \citep{krizhevsky2009} (50k training and 10k test images; 10 and 100 classes, 100 test images per class for CIFAR-100). The last 5{,}000 training images form a fixed validation set that is used for model selection only; the models train on the rest and the official test set is used only for the reported numbers. Inputs are normalised with the training mean and standard deviation; CIFAR images use random horizontal flips.
+
+\textbf{Model.} A small CNN: three $3{\times}3$ conv layers (32, 64, 128 channels, ReLU, $2{\times}2$ max-pooling), a 256-unit linear layer and a linear classifier, with 0.39M (Fashion-MNIST), 0.62M (CIFAR-10) and 0.64M (CIFAR-100) prunable weights. We chose a small network so that a full five-seed sweep fits on a laptop GPU.
+
+\textbf{Pruning grid and baselines.} Sparsity $s\in\{50,80,90,95\}\%$ over all conv and linear weights, for the four methods of Section~3.2, one-shot methods with and without fine-tuning. The \emph{gradual} magnitude method is the strongest baseline. All methods share one fixed training recipe and none is tuned: dense training uses SGD with Nesterov momentum $0.9$, a one-cycle learning-rate schedule \citep{smith2017} with peak $0.05$, weight decay $5{\times}10^{-4}$, batch size 128 and 15 epochs (20 for CIFAR-100); fine-tuning uses 5 epochs with peak $0.01$ (Appendix~B). Because no method received a tuning budget, the comparison is equal-effort by construction, but absolute numbers are not those of tuned models.
+
+\textbf{Metrics.} Overall accuracy, per-class accuracy, per-class drop against the same-seed dense model, the number of significantly hurt classes (Section~3.3), Spearman correlations of dense class difficulty with absolute and relative drop, and ECE.
+
+\textbf{Seeds and statistics.} Every number is the mean $\pm$ sample standard deviation over 5 seeds (0--4); the seed controls initialisation, data order and augmentation, while the validation split is fixed.
+
+\textbf{Protocol changes made along the way.} The protocol was not fully fixed in advance, and we disclose what changed. (i) After a one-seed pilot on Fashion-MNIST, we replaced the global random control by the layer-matched one, because the global mask collapsed to chance accuracy; we looked at pilot test accuracy to see this. (ii) SNIP, the gradual baseline and CIFAR-100 were added after the first full runs with the magnitude and random methods, to strengthen the baselines and to test more classes. (iii) The relative-drop analysis was added \emph{after} we saw that absolute drops showed no relation to difficulty on CIFAR-100; it is post-hoc, so we report both. No hyperparameter was tuned on test data in any of these steps.
+
+\textbf{Compute.} One laptop with an NVIDIA RTX 5060 Laptop GPU (8\,GB): a five-seed sweep takes about 10 minutes for Fashion-MNIST and CIFAR-10 and about 20 minutes for CIFAR-100, roughly 40 minutes (under one GPU-hour) for everything reported here.
+
+\textbf{Code.} \ifanonymous Code: anonymised link (see submission form).\else \url{https://github.com/MosadCreates/DL_project}\fi
