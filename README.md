@@ -1,6 +1,6 @@
 # Which classes does pruning hurt?
 
-Deep Learning course project. We test, on small CNNs, whether pruning damages some classes much more than
+We test, on small CNNs, whether pruning damages some classes much more than
 others (Hooker et al., 2019), judging every claim against seed-to-seed noise, with a layer-matched random-pruning
 control and a second pruning criterion (SNIP).
 
