@@ -1,7 +1,10 @@
 # Project timeline (from the Student Guide, with our status)
 
-Day 1 = the day the guide was released; the course page gives the calendar dates. Fill in the last column from the course page.
-The Guidelines handout uses weeks instead of days (shown in brackets); ask the instructor if they differ for your section.
+**Convention we use: the Student Guide's days (Day 1 to Day 30).** It is the student-facing schedule for this 4-week project.
+The Guidelines handout counts in semester weeks (Week 2, 4, 8, 12) and still has unfilled placeholders (dates, policies), so we
+treat its weeks as the instructor's generic version. Confirm with the professor if the two ever disagree.
+
+Day 1 = the day the guide was released. **Day 1 date: ____ (to fill in from the course page).** Every date below is Day 1 plus the day number minus 1.
 
 | Step | Guide day (Guidelines week) | What to hand in | Graded | Our status | Date |
 |---|---|---|---|---|---|
