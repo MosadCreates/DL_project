@@ -15,7 +15,7 @@
 \begin{document}
 \begin{frame}\titlepage\end{frame}
 
-\begin{frame}{Why this question?}\spk{Member 1}
+\begin{frame}{Why this question?}\spk{Mohamed}
 \begin{itemize}
 \item Pruning removes weights to make networks small and fast.
 \item Papers report \textbf{one number}: average test accuracy.
@@ -26,7 +26,7 @@
 \textbf{Our question:} on small CNNs, is class-level damage real, i.e.\ bigger than the randomness of training, and which classes suffer?
 \end{frame}
 
-\begin{frame}{Research questions}\spk{Member 1}
+\begin{frame}{Research questions}\spk{Mohamed}
 \begin{description}
 \item[RQ1] Does pruning change per-class accuracy by more than seed noise? Does fine-tuning remove it?
 \item[RQ2] Does it depend on \emph{which} weights are removed?
@@ -36,7 +36,7 @@
 Not a new pruning method: a careful test of a published claim under controlled conditions.
 \end{frame}
 
-\begin{frame}{Setup}\spk{Member 2}
+\begin{frame}{Setup}\spk{Peter}
 \begin{itemize}
 \item \textbf{Data:} Fashion-MNIST, CIFAR-10, CIFAR-100 (10 to 100 classes)
 \item \textbf{Model:} small 3-conv CNN (0.4M to 0.6M weights), runs on a laptop GPU
@@ -50,7 +50,7 @@ Not a new pruning method: a careful test of a published claim under controlled c
 \end{itemize}
 \end{frame}
 
-\begin{frame}{How we judge ``a class is hurt''}\spk{Member 2}
+\begin{frame}{How we judge ``a class is hurt''}\spk{Peter}
 \begin{itemize}
 \item Drop = dense per-class accuracy $-$ pruned per-class accuracy (same seed)
 \item Hurt = positive mean drop \textbf{and} significant (Welch test, Holm correction over classes)
@@ -62,7 +62,7 @@ Not a new pruning method: a careful test of a published claim under controlled c
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Overall accuracy at 95\% sparsity (with fine-tuning)}\spk{Member 3}
+\begin{frame}{Overall accuracy at 95\% sparsity (with fine-tuning)}\spk{Ahmed}
 \centering\small
 \begin{tabular}{lccc}
 \toprule
@@ -83,7 +83,7 @@ Random (layer-matched) & 85.2 & 65.4 & 17.1\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Without fine-tuning: collapse and noise}\spk{Member 3}
+\begin{frame}{Without fine-tuning: collapse and noise}\spk{Ahmed}
 \centering
 \includegraphics[width=0.92\linewidth]{cifar10_per_class_drop.png}
 \begin{itemize}\small
@@ -92,7 +92,7 @@ Random (layer-matched) & 85.2 & 65.4 & 17.1\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{With fine-tuning: small but uneven (95\% sparsity)}\spk{Member 4}
+\begin{frame}{With fine-tuning: small but uneven (95\% sparsity)}\spk{Abanob}
 \centering\small
 \begin{tabular}{lccc}
 \toprule
@@ -111,7 +111,7 @@ Median drop (points) & 0.6 & 2.8 & 8.0\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Which classes suffer? It depends on the metric}\spk{Member 4}
+\begin{frame}{Which classes suffer? It depends on the metric}\spk{Abanob}
 \centering
 \includegraphics[width=0.9\linewidth]{cifar100_difficulty_vs_drop.png}
 \begin{itemize}\small
@@ -120,7 +120,7 @@ Median drop (points) & 0.6 & 2.8 & 8.0\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Limitations}\spk{Member 1}
+\begin{frame}{Limitations}\spk{Mohamed}
 \begin{itemize}
 \item One small CNN family, three small datasets: a controlled test, not a refutation of large-scale results.
 \item No hyperparameter tuning; one fine-tuning budget; 5 seeds (low power for small effects).
@@ -129,7 +129,7 @@ Median drop (points) & 0.6 & 2.8 & 8.0\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Take-aways}\spk{All}
+\begin{frame}{Take-aways}\spk{Mohamed}
 \begin{enumerate}
 \item Without fine-tuning, high-sparsity ``class damage'' is mostly collapse and seed noise.
 \item With fine-tuning, damage is small on average but uneven; hard classes lose a larger share.
