@@ -37,7 +37,7 @@ Table~\ref{tab:ablation} removes fine-tuning. At 90\% and 95\% sparsity the netw
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
-\input{tables/class_damage}
+\resizebox{\linewidth}{!}{\input{tables/class_damage}}
 \caption{Class-level damage at 95\% sparsity after fine-tuning. Hurt classes: significantly worse than dense (Welch test, Holm correction, $\alpha=0.05$). Drops are in accuracy points. $\rho$: Spearman correlation between the dense model's class accuracy and the absolute or relative drop of the class, with the $p$-value in parentheses (uncorrected over rows).}
 \label{tab:class}
 \end{table}
